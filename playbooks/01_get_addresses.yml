@@ -1,0 +1,17 @@
+- name: Read firewall address objects
+  hosts: fortigates
+  gather_facts: false
+
+  tasks:
+    - name: Get all address objects
+      fortinet.fortios.fortios_configuration_fact:
+        selector: firewall_address
+        vdom: root
+        access_token: "{{ fortios_access_token }}"  
+      register: addresses
+
+    - name: Show address names
+      ansible.builtin.debug:
+        msg: "{{ addresses.meta.results | map(attribute='name') | list }}"
+
+
