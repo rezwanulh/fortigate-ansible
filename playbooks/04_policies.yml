@@ -1,0 +1,39 @@
+- name: Manage firewall policies
+  hosts: fortigates
+  gather_facts: false
+
+  vars:
+    lab_policies:
+      - policyid: 100
+        name: LAB-AI-to-HTTPS
+        srcintf: port2
+        dstintf: port1
+        srcaddr: LAB_AI_ZONE
+        dstaddr: all
+        service: HTTPS
+
+  tasks:
+    - name: Ensure firewall policies exist
+      fortinet.fortios.fortios_firewall_policy:
+        vdom: root
+        access_token: "{{ fortios_access_token }}"
+        state: present
+        firewall_policy:
+          policyid: "{{ item.policyid }}"
+          name: "{{ item.name }}"
+          srcintf:
+            - name: "{{ item.srcintf }}"
+          dstintf:
+            - name: "{{ item.dstintf }}"
+          srcaddr:
+            - name: "{{ item.srcaddr }}"
+          dstaddr:
+            - name: "{{ item.dstaddr }}"
+          service:
+            - name: "{{ item.service }}"
+          action: accept
+          schedule: always
+          nat: enable
+          logtraffic: all
+          status: disable
+      loop: "{{ lab_policies }}"
