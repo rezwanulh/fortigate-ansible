@@ -1,0 +1,25 @@
+- name: Manage firewall address objects
+  hosts: fortigates
+  gather_facts: false
+
+  vars:
+    lab_addresses:
+      - name: LAB_DNS_QUAD9
+        subnet: 9.9.9.9 255.255.255.255
+        comment: Quad9 DNS resolver
+      - name: LAB_MGMT_HOST
+        subnet: 192.168.81.128 255.255.255.255
+        comment: EVE-NG automation host
+
+  tasks:
+    - name: Ensure address objects exist
+      fortinet.fortios.fortios_firewall_address:
+        vdom: root
+        access_token: "{{ fortios_access_token }}"
+        state: present
+        firewall_address:
+          name: "{{ item.name }}"
+          type: ipmask
+          subnet: "{{ item.subnet }}"
+          comment: "{{ item.comment }}"
+      loop: "{{ lab_addresses }}"
