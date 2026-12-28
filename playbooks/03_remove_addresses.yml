@@ -1,0 +1,17 @@
+- name: Remove firewall address objects
+  hosts: fortigates
+  gather_facts: false
+
+  vars:
+    remove_addresses:
+      - LAB_MGMT_HOST
+
+  tasks:
+    - name: Ensure address objects are absent
+      fortinet.fortios.fortios_firewall_address:
+        vdom: root
+        access_token: "{{ fortios_access_token }}"
+        state: absent
+        firewall_address:
+          name: "{{ item }}"
+      loop: "{{ remove_addresses }}"
