@@ -1,0 +1,8 @@
+# Apply the complete desired firewall state.
+# Order matters: policies use address objects, so addresses come first.
+
+- name: Address objects
+  ansible.builtin.import_playbook: playbooks/02_addresses.yml
+
+- name: Firewall policies
+  ansible.builtin.import_playbook: playbooks/04_policies.yml

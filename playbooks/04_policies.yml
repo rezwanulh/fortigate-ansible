@@ -2,16 +2,7 @@
   hosts: fortigates
   gather_facts: false
 
-  vars:
-    lab_policies:
-      - policyid: 100
-        name: LAB-AI-to-HTTPS
-        srcintf: port2
-        dstintf: port1
-        srcaddr: LAB_AI_ZONE
-        dstaddr: all
-        service: HTTPS
-
+  
   tasks:
     - name: Ensure firewall policies exist
       fortinet.fortios.fortios_firewall_policy:
