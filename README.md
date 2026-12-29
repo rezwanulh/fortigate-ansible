@@ -54,7 +54,6 @@ ansible-galaxy collection install -r requirements.yml
 # Vault-Passwort erzeugen (wird von Git ignoriert)
 openssl rand -base64 32 > .vault_pass
 chmod 600 .vault_pass
-echo "vault_password_file = .vault_pass" >> ansible.cfg
 
 # Token eintragen und verschlüsseln
 cp inventory/group_vars/fortigates/vault.yml.example inventory/group_vars/fortigates/vault.yml
